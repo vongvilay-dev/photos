@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://photos.saisathomevongvilay.workers.dev/sitemap.xml
