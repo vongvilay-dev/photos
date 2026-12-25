@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
- 
-  <link rel="canonical" href="https://vong7878.github.io/photos/" />
+
+  <link rel="canonical" href="https://photos.saisathomevongvilay.workers.dev/" />
 
   <title>ຄັງຮູບພາບ — ວົງວິໄລ ໃສສະທອນ | Vongvilay Saisathone | วงวิไล ใสสะทอน</title>
   <meta name="description" content="ຄັງເກັບຮູບພາບ ແລະ ຜົນງານຂອງ ວົງວິໄລ ໃສສະທອນ (Vongvilay Saisathone / Saisathone Vongvilay) | วงวิไล ใสสะทอน | Thư viện ảnh Vongvilay Saisathone" />
@@ -13,7 +13,7 @@
   <meta name="author" content="ວົງວິໄລ ໃສສະທອນ (Vongvilay Saisathone)" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://vong7878.github.io/photos/" />
+  <meta property="og:url" content="https://photos.saisathomevongvilay.workers.dev/" />
   <meta property="og:title" content="ຄັງຮູບພາບ — ວົງວິໄລ ໃສສະທອນ | Vongvilay Saisathone" />
   <meta property="og:description" content="ຄັງເກັບຮູບພາບຂອງ ວົງວິໄລ ໃສສະທອນ (Vongvilay Saisathone • วงวิไล ใสสะทอน)" />
 
@@ -22,7 +22,7 @@
     "@context": "https://schema.org",
     "@type": "ImageGallery",
     "name": "ຄັງຮູບພາບ — ວົງວິໄລ ໃສສະທອນ (Vongvilay Saisathone)",
-    "url": "https://vong7878.github.io/photos/",
+    "url": "https://photos.saisathomevongvilay.workers.dev/",
     "author": {
       "@type": "Person",
       "name": "ວົງວິໄລ ໃສສະທອນ",
@@ -32,158 +32,416 @@
   }
   </script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Lao:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Noto Sans Lao', 'Inter', sans-serif; }
+    :root {
+      --bg-main: #020617;
+      --bg-card: #0f172a;
+      --bg-input: #1e293b;
+      --border: #1e293b;
+      --border-soft: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-text: #818cf8;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --rose-bg: rgba(76, 5, 25, 0.65);
+      --rose-text: #fda4af;
+      --rose-hover: #e11d48;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Lao', 'Inter', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .site-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Inputs & Buttons */
+    .search-input, .field-input {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 14px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      color: #fff;
+      outline: none;
+    }
+    .search-input { width: 220px; padding: 6px 12px; }
+    .search-input::placeholder, .field-input::placeholder { color: var(--text-muted); }
+    .search-input:focus, .field-input:focus { border-color: var(--accent-text); box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.35); }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      background: var(--bg-input);
+      color: #e2e8f0;
+    }
+    .btn-secondary:hover { background: var(--border-soft); }
+    .btn-emerald {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      background: var(--emerald);
+      color: #fff;
+    }
+    .btn-emerald:hover:not(:disabled) { background: var(--emerald-hover); }
+    .btn-emerald:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    /* Admin Panel */
+    .admin-section {
+      max-width: 768px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+    .admin-card {
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      padding: 22px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+    .admin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .admin-head h2 { margin: 0; font-size: 17px; color: var(--accent-text); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 6px; }
+    .file-input { width: 100%; font-size: 12px; color: #cbd5e1; }
+    .preview-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+    }
+    .preview-img { width: 76px; height: 76px; object-fit: cover; border-radius: 8px; }
+    .preview-name { margin: 0 0 4px; font-size: 12px; font-weight: 600; color: #fff; }
+    .preview-size { margin: 0; font-size: 12px; color: var(--text-muted); }
+
+    /* Main & Gallery */
+    .main-wrap {
+      flex: 1;
+      max-width: 1152px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+    .state-box { text-align: center; padding: 64px 16px; color: var(--text-muted); font-size: 14px; }
+    .state-title { margin: 0 0 6px; color: #e2e8f0; font-weight: 600; }
+    .state-sub { margin: 0; font-size: 12px; color: #64748b; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .photo-card {
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+    .photo-card:hover { border-color: rgba(99, 102, 241, 0.55); }
+    .thumb-wrap {
+      aspect-ratio: 1 / 1;
+      background: var(--bg-main);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .photo-card:hover .thumb-img { transform: scale(1.04); }
+    .card-meta { padding: 14px; }
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-tags {
+      margin: 0;
+      font-size: 11px;
+      color: var(--accent-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-actions {
+      padding: 0 14px 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-copy {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: var(--bg-input);
+      color: #e2e8f0;
+    }
+    .btn-copy:hover { background: var(--accent); color: #fff; }
+    .btn-delete {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: var(--rose-bg);
+      color: var(--rose-text);
+    }
+    .btn-delete:hover { background: var(--rose-hover); color: #fff; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(4px);
+      padding: 16px;
+    }
+    .lightbox-card {
+      max-width: 768px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .lightbox-head {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lightbox-title { margin: 0; font-size: 14px; font-weight: 600; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lightbox-stage { background: #000; display: flex; align-items: center; justify-content: center; max-height: 70vh; overflow: hidden; }
+    .lightbox-img { max-height: 70vh; max-width: 100%; object-fit: contain; }
+    .lightbox-foot {
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lightbox-tags { font-size: 12px; color: var(--accent-text); }
+    .lightbox-actions { display: flex; gap: 8px; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+<body>
+  <div id="toast" class="toast hidden"></div>
 
-  <!-- Toast Banner -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-indigo-600 text-white text-sm font-medium shadow-xl"></div>
-
-  <!-- Header -->
-  <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+  <header class="site-header">
+    <div class="header-inner">
       <div>
-        <h1 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-          <span>ຄັງຮູບພາບ — ວົງວິໄລ ໃສສະທອນ</span>
-        </h1>
-        <p class="text-xs text-slate-400">Vongvilay Saisathone • วงวิไล ใสสะทอน • Photo Vault</p>
+        <h1 class="site-title">ຄັງຮູບພາບ — ວົງວິໄລ ໃສສະທອນ</h1>
+        <p class="site-subtitle">Vongvilay Saisathone • วงวิไล ใสสะทอน • Photo Vault</p>
       </div>
 
-      <div class="flex items-center gap-2">
-        <input
-          id="search-box"
-          type="search"
-          placeholder="ຄົ້ນຫາຊື່ຮູບ ຫຼື Tag..."
-          class="px-3 py-1.5 text-sm rounded-xl bg-slate-800 border border-slate-700 text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-44 sm:w-64"
-        />
-        <button
-          id="btn-admin-toggle"
-          type="button"
-          class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
-        >
-          + ອັບໂຫຼດຮູບ (Admin)
-        </button>
+      <div class="header-actions">
+        <input id="search-box" type="search" placeholder="ຄົ້ນຫາຊື່ຮູບ ຫຼື Tag..." class="search-input" />
+        <button id="btn-admin-toggle" type="button" class="btn btn-primary">+ ອັບໂຫຼດຮູບ (Admin)</button>
       </div>
     </div>
   </header>
 
-  <!-- Admin Upload Panel (Hidden by default) -->
-  <section id="admin-panel" class="hidden max-w-3xl w-full mx-auto px-4 pt-6">
-    <div class="rounded-2xl bg-slate-900 border border-indigo-500/40 p-5 sm:p-6 shadow-xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h2 class="font-bold text-base sm:text-lg text-indigo-400">ອັບໂຫຼດຮູບພາບໃໝ່ຂຶ້ນ Cloud</h2>
-        <button id="btn-close-admin" type="button" class="text-slate-400 hover:text-white text-sm">✕ ປິດ</button>
+  <section id="admin-panel" class="admin-section hidden">
+    <div class="admin-card">
+      <div class="admin-head">
+        <h2>ອັບໂຫຼດຮູບພາບໃໝ່ຂຶ້ນ Cloud</h2>
+        <button id="btn-close-admin" type="button" class="btn btn-secondary">✕ ປິດ</button>
       </div>
 
-      <form id="upload-form" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <form id="upload-form">
+        <div class="form-grid form-group">
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">ລະຫັດຜ່ານ Admin *</label>
-            <input
-              id="admin-pass"
-              type="password"
-              required
-              placeholder="ປ້ອນລະຫັດຜ່ານ..."
-              class="w-full px-3 py-2 text-sm rounded-xl bg-slate-800 border border-slate-700 text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-            />
+            <label class="form-label" for="admin-pass">ລະຫັດຜ່ານ Admin *</label>
+            <input id="admin-pass" type="password" required placeholder="ປ້ອນລະຫັດຜ່ານ..." class="field-input" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">ເລືອກໄຟລ໌ຮູບພາບ *</label>
-            <input
-              id="file-input"
-              type="file"
-              accept="image/*"
-              required
-              class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700"
-            />
+            <label class="form-label" for="file-input">ເລືອກໄຟລ໌ຮູບພາບ *</label>
+            <input id="file-input" type="file" accept="image/*" required class="file-input" />
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">ຊື່ຮູບ / ຄຳອະທິບາຍ (ໃສ່ໄດ້ທັງ ລາວ, ໄທ, ຫວຽດນາມ, ອັງກິດ) *</label>
-          <input
-            id="photo-title"
-            type="text"
-            required
-            value="ວົງວິໄລ ໃສສະທອນ - Vongvilay Saisathone - วงวิไล ใสสะทอน"
-            class="w-full px-3 py-2 text-sm rounded-xl bg-slate-800 border border-slate-700 text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-          />
+        <div class="form-group">
+          <label class="form-label" for="photo-title">ຊື່ຮູບ / ຄຳອະທິບາຍ (ໃສ່ໄດ້ທັງ ລາວ, ໄທ, ຫວຽດນາມ, ອັງກິດ) *</label>
+          <input id="photo-title" type="text" required value="ວົງວິໄລ ໃສສະທອນ - Vongvilay Saisathone - วงวิไล ใสสะทอน" class="field-input" />
         </div>
 
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Tags / ໝວດໝູ່</label>
-          <input
-            id="photo-tags"
-            type="text"
-            placeholder="ເຊັ່ນ: profile, esp32, danang, champion"
-            value="profile, vongvilay, saisathone"
-            class="w-full px-3 py-2 text-sm rounded-xl bg-slate-800 border border-slate-700 text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-          />
+        <div class="form-group">
+          <label class="form-label" for="photo-tags">Tags / ໝວດໝູ່</label>
+          <input id="photo-tags" type="text" placeholder="ເຊັ່ນ: profile, esp32, danang, champion" value="profile, vongvilay, saisathone" class="field-input" />
         </div>
 
-        <!-- Preview -->
-        <div id="preview-box" class="hidden flex items-center gap-4 p-3 rounded-xl bg-slate-800/60 border border-slate-700">
-          <img id="preview-img" src="" alt="Preview" class="w-20 h-20 object-cover rounded-lg" />
-          <div class="text-xs text-slate-300 space-y-1">
-            <p id="preview-name" class="font-semibold text-white"></p>
-            <p id="preview-size" class="text-slate-400"></p>
+        <div id="preview-box" class="preview-box hidden">
+          <img id="preview-img" src="" alt="Preview" class="preview-img" />
+          <div>
+            <p id="preview-name" class="preview-name"></p>
+            <p id="preview-size" class="preview-size"></p>
           </div>
         </div>
 
-        <button
-          id="btn-submit-upload"
-          type="submit"
-          class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition flex items-center justify-center gap-2"
-        >
-          <span>ອັບໂຫຼດຮູບດຽວນີ້</span>
-        </button>
+        <button id="btn-submit-upload" type="submit" class="btn btn-emerald">ອັບໂຫຼດຮູບດຽວນີ້</button>
       </form>
     </div>
   </section>
 
-  <!-- Main Gallery Grid -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-    <div id="loading-state" class="text-center py-16 text-slate-400 text-sm">
-      ກຳລັງໂຫຼດຄັງຮູບພາບ...
+  <main class="main-wrap">
+    <div id="loading-state" class="state-box">ກຳລັງໂຫຼດຄັງຮູບພາບ...</div>
+
+    <div id="empty-state" class="state-box hidden">
+      <p class="state-title">ຍັງບໍ່ມີຮູບພາບໃນຄັງ</p>
+      <p class="state-sub">ກົດປຸ່ມ "+ ອັບໂຫຼດຮູບ (Admin)" ດ້ານເທິງເພື່ອເພີ່ມຮູບທຳອິດ</p>
     </div>
 
-    <div id="empty-state" class="hidden text-center py-16 space-y-2">
-      <p class="text-slate-300 font-semibold">ຍັງບໍ່ມີຮູບພາບໃນຄັງ</p>
-      <p class="text-xs text-slate-500">ກົດປຸ່ມ "+ ອັບໂຫຼດຮູບ (Admin)" ດ້ານເທິງເພື່ອເພີ່ມຮູບທຳອິດ</p>
-    </div>
-
-    <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+    <div id="gallery-grid" class="gallery-grid"></div>
   </main>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-    <div class="max-w-3xl w-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
-      <div class="p-3.5 border-b border-slate-800 flex items-center justify-between gap-2">
-        <h3 id="lb-title" class="text-sm font-semibold text-white truncate"></h3>
-        <button id="btn-close-lb" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">✕ ປິດ</button>
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <h3 id="lb-title" class="lightbox-title"></h3>
+        <button id="btn-close-lb" type="button" class="btn btn-secondary">✕ ປິດ</button>
       </div>
-      <div class="bg-black flex items-center justify-center max-h-[70vh] overflow-hidden">
-        <img id="lb-img" src="" alt="" class="max-h-[70vh] w-auto object-contain" />
+      <div class="lightbox-stage">
+        <img id="lb-img" src="" alt="" class="lightbox-img" />
       </div>
-      <div class="p-4 flex flex-wrap items-center justify-between gap-2 bg-slate-900">
-        <span id="lb-tags" class="text-xs text-indigo-400"></span>
-        <div class="flex items-center gap-2">
-          <button id="btn-lb-copy" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white">
-            ກັອບລິ້ງຮູບ (Direct URL)
-          </button>
-          <a id="lb-open-drive" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">
-            ເປີດໃນ Drive ↗
-          </a>
+      <div class="lightbox-foot">
+        <span id="lb-tags" class="lightbox-tags"></span>
+        <div class="lightbox-actions">
+          <button id="btn-lb-copy" type="button" class="btn btn-primary">ກັອບລິ້ງຮູບ (Direct URL)</button>
+          <a id="lb-open-drive" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">ເປີດໃນ Drive ↗</a>
         </div>
       </div>
     </div>
   </div>
 
-  <footer class="border-t border-slate-800 py-5 text-center text-xs text-slate-500">
+  <footer class="site-footer">
     ຄັງຮູບພາບສ່ວນຕົວ — ວົງວິໄລ ໃສສະທອນ (Vongvilay Saisathone • วงวิไล ใสสะทอน)
   </footer>
 
@@ -236,7 +494,8 @@
     function showToast(msg) {
       dom.toast.textContent = msg;
       dom.toast.classList.remove("hidden");
-      setTimeout(() => dom.toast.classList.add("hidden"), 2800);
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => dom.toast.classList.add("hidden"), 2800);
     }
 
     function copyToClipboard(text) {
@@ -321,48 +580,45 @@
       list.forEach((photo) => {
         const safeId = escapeHtml(photo.id);
         const safeUrl = escapeHtml(photo.directUrl);
-        const safeViewUrl = escapeHtml(photo.viewUrl || photo.directUrl);
+        const safeFallback = escapeHtml(photo.viewUrl || "");
         const safeTitle = escapeHtml(photo.title);
         const safeTags = escapeHtml(photo.tags || "");
         const safeAlt = escapeHtml(buildAltText(photo.title, photo.tags));
 
         const card = document.createElement("div");
-        card.className = "group rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-indigo-500/50 transition shadow";
+        card.className = "photo-card";
         card.innerHTML = `
           <div>
-            <div class="aspect-square bg-slate-950 overflow-hidden cursor-pointer relative" data-open-lb="${safeId}">
+            <div class="thumb-wrap" data-open-lb="${safeId}">
               <img
                 src="${safeUrl}"
+                data-fallback="${safeFallback}"
                 alt="${safeAlt}"
                 title="${safeTitle}"
                 loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                class="thumb-img"
               />
             </div>
-            <div class="p-3.5 space-y-1">
-              <h3 class="text-sm font-semibold text-white line-clamp-2">${safeTitle}</h3>
-              <p class="text-[11px] text-indigo-400 truncate">${safeTags}</p>
+            <div class="card-meta">
+              <h3 class="card-title">${safeTitle}</h3>
+              <p class="card-tags">${safeTags}</p>
             </div>
           </div>
-          <div class="px-3.5 pb-3.5 flex items-center justify-between gap-2">
-            <button
-              type="button"
-              data-copy-url="${safeUrl}"
-              class="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-xs font-medium text-slate-200 hover:text-white transition"
-            >
-              ກັອບລິ້ງຮູບ
-            </button>
-            <button
-              type="button"
-              data-delete-id="${safeId}"
-              class="px-2.5 py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-600 text-xs text-rose-300 hover:text-white transition"
-              title="ລຶບຮູບ (Admin)"
-            >
-              ລຶບ
-            </button>
+          <div class="card-actions">
+            <button type="button" data-copy-url="${safeUrl}" class="btn btn-copy">ກັອບລິ້ງຮູບ</button>
+            <button type="button" data-delete-id="${safeId}" class="btn btn-delete" title="ລຶບຮູບ (Admin)">ລຶບ</button>
           </div>
         `;
         dom.galleryGrid.appendChild(card);
+      });
+
+      dom.galleryGrid.querySelectorAll(".thumb-img").forEach((img) => {
+        img.addEventListener("error", () => {
+          const fallback = img.getAttribute("data-fallback");
+          if (fallback && img.src !== fallback) {
+            img.src = fallback;
+          }
+        }, { once: true });
       });
 
       dom.galleryGrid.querySelectorAll("[data-copy-url]").forEach((btn) => {
@@ -380,7 +636,6 @@
           dom.lbOpenDrive.href = item.viewUrl || item.directUrl || "#";
           currentLbUrl = item.directUrl || "";
           dom.lightbox.classList.remove("hidden");
-          dom.lightbox.classList.add("flex");
         });
       });
 
@@ -465,10 +720,7 @@
       renderGallery(filtered);
     });
 
-    dom.btnCloseLb.addEventListener("click", () => {
-      dom.lightbox.classList.add("hidden");
-      dom.lightbox.classList.remove("flex");
-    });
+    dom.btnCloseLb.addEventListener("click", () => dom.lightbox.classList.add("hidden"));
     dom.btnLbCopy.addEventListener("click", () => copyToClipboard(currentLbUrl));
 
     fetchPhotos();
